@@ -25,9 +25,9 @@ async function main() {
   let nvCreds = { apiKey: '', apiSecret: '', passphrase: '' };
   try {
     const nvTxt = fs.readFileSync(__dirname + '/nv.js', 'utf-8');
-    const mK = nvTxt.match(/apiKey\s*:\s*'\"['\"]/);
-    const mS = nvTxt.match(/apiSecret\s*:\s*'\"['\"]/);
-    const mP = nvTxt.match(/passphrase\s*:\s*'\"['\"]/);
+    const mK = nvTxt.match(/apiKey\s*:\s*['\"]([^'\"]+)['\"]/);
+    const mS = nvTxt.match(/apiSecret\s*:\s*['\"]([^'\"]+)['\"]/);
+    const mP = nvTxt.match(/passphrase\s*:\s*['\"]([^'\"]+)['\"]/);
     if (mK) nvCreds.apiKey = mK[1];
     if (mS) nvCreds.apiSecret = mS[1];
     if (mP) nvCreds.passphrase = mP[1];
@@ -85,7 +85,7 @@ async function main() {
   try {
     await page.evaluate(() => {
       const btns = Array.from(document.querySelectorAll('[data-lev]'));
-      const b20 = btns.find(b => (b.dataset.lev || b.textContent.trim()) = '20' || b.textContent.trim() = '20x');
+      const b20 = btns.find(b => (b.dataset.lev || b.textContent.trim()) === '20' || b.textContent.trim() === '20x');
       if (b20) b20.click();
     });
     await new Promise(r => setTimeout(r, 1500));
